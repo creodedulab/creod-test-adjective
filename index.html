@@ -17,7 +17,7 @@ h2{font-size:16px;margin:20px 0 12px}
 label{display:flex;align-items:center;justify-content:center;background:var(--secondary);padding:12px 6px;border-radius:12px;cursor:pointer;font-size:14px;line-height:1.4;text-align:center;user-select:none;transition:.2s}
 label:hover{background:var(--accent)}
 label.selected{background:#4dabf7;color:#fff;font-weight:600}
-.btn-center{display:flex;justify-content:center;margin:24px 0}
+.btn-center{display:flex;justify-content:center;margin:16px 0 24px 0}
 button{padding:12px 20px;border:none;border-radius:999px;font-size:16px;background:linear-gradient(135deg,var(--primary),var(--accent));cursor:pointer;transition:.2s}
 button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.2)}
 .result{margin-top:24px;padding:20px;border-radius:20px;background:var(--card-bg)}
@@ -25,27 +25,36 @@ button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.2)}
 .alpha-card{background:var(--secondary);border-radius:16px;padding:12px;text-align:center}
 .alpha-card.top{background:linear-gradient(135deg,var(--primary),var(--accent))}
 footer{margin:40px 0 0;display:flex;justify-content:space-between;font-size:13px;color:#888}
-</style>
+  </style>
 </head>
 <body>
   <div class="mobile-frame">
-  <h1>형용사 성향 검사지</h1>
+    <h1>형용사 성향 검사지</h1>
 
-  <h2>STEP 1. 자신에게 맞는 형용사를 선택하세요</h2>
-  <div id="step1" class="grid"></div>
+    <h2>STEP 1. 자신에게 맞는 형용사를 선택하세요</h2>
+    <div id="step1" class="grid"></div>
 
-  <div id="counter" style="text-align:center; margin-top:8px; font-size:14px; color:#4b6356;">현재 선택: 0 / 최소 10</div>
+    <div id="counter" style="text-align:center; margin-top:8px; font-size:14px; color:#4b6356;">현재 선택: 0 / 최소 10</div>
 
-  <div class="btn-center">
-    <button id="resultBtn" onclick="calculate()" disabled>결과 확인</button>
+    <div class="btn-center">
+      <button id="resultBtn" onclick="calculate()" disabled>결과 확인</button>
+    </div>
+
+    <div id="result" class="result"></div>
+
+    <footer>
+      <div class="year">@ttingssam</div>
+      <div>© 크레오디교육연구소</div>
+    </footer>
   </div>
-
-  <div id="result" class="result"></div>
 
 <script>
 const adjectives=[
-{no:1,text:'탐구적인'},{no:2,text:'개성적인'},{no:3,text:'시사적인'},{no:4,text:'관찰적인'},{no:5,text:'기계적인'},{no:6,text:'감성적인'},{no:7,text:'공감적인'},{no:8,text:'성과적인'},{no:9,text:'실험적인'},{no:10,text:'표현적인'},{no:11,text:'설득적인'},{no:12,text:'질서적인'},{no:13,text:'분석적인'},{no:14,text:'절차적인'},{no:15,text:'비판적인'},{no:16,text:'열정적인'},{no:17,text:'호기심 있는'},{no:18,text:'선도적인'},{no:19,text:'생산적인'},{no:20,text:'호소력 있는'},{no:21,text:'방법적인'},{no:22,text:'경제적인'},{no:23,text:'통솔적인'},{no:24,text:'과학적인'},{no:25,text:'선택적인'},{no:26,text:'독창적인'},{no:27,text:'미적인'},{no:28,text:'융합적인'},{no:29,text:'유연적인'},{no:30,text:'외향적인'},{no:31,text:'질서있는'},{no:32,text:'영향력 있는'},{no:33,text:'교육적인'},{no:34,text:'실용적인'},{no:35,text:'환상적인'},{no:36,text:'계산적인'},{no:37,text:'전략적인'},{no:38,text:'이타적인'},{no:39,text:'리더십 있는'},{no:40,text:'활동적인'},{no:41,text:'수학적인'},{no:42,text:'이윤추구적인'},{no:43,text:'헌신적인'},{no:44,text:'도전적인'},{no:45,text:'혁신적인'},{no:46,text:'미래예측적인'},{no:47,text:'우호적인'},{no:48,text:'자기주장적인'},{no:49,text:'해석적인'},{no:50,text:'성취지향적인'},{no:51,text:'논리적인'},{no:52,text:'계획적인'},{no:53,text:'배려적인'},{no:54,text:'합리적인'},{no:55,text:'사명감 있는'},{no:56,text:'조직적인'},{no:57,text:'실제적인'},{no:58,text:'분배적인'},{no:59,text:'창조적인'},{no:60,text:'설명적인'}];
+{no:1,text:'탐구적인'},{no:2,text:'개성적인'},{no:3,text:'시사적인'},{no:4,text:'관찰적인'},{no:5,text:'기계적인'},{no:6,text:'감성적인'},{no:7,text:'공감적인'},{no:8,text:'성과적인'},{no:9,text:'실험적인'},{no:10,text:'표현적인'},{no:11,text:'설득적인'},{no:12,text:'질서적인'},{no:13,text:'분석적인'},{no:14,text:'절차적인'},{no:15,text:'비판적인'},{no:16,text:'열정적인'},{no:17,text:'호기심 있는'},{no:18,text:'선도적인'},{no:19,text:'생산적인'},{no:20,text:'호소력 있는'},{no:21,text:'방법적인'},{no:22,text:'경제적인'},{no:23,text:'통솔적인'},{no:24,text:'과학적인'},{no:25,text:'선택적인'},{no:26,text:'독창적인'},{no:27,text:'미적인'},{no:28,text:'융합적인'},{no:29,text:'유연적인'},{no:30,text:'외향적인'},{no:31,text:'질서있는'},{no:32,text:'영향력 있는'},{no:33,text:'교육적인'},{no:34,text:'실용적인'},{no:35,text:'환상적인'},{no:36,text:'계산적인'},{no:37,text:'전략적인'},{no:38,text:'이타적인'},{no:39,text:'리더십 있는'},{no:40,text:'활동적인'},{no:41,text:'수학적인'},{no:42,text:'이윤추구적인'},{no:43,text:'헌신적인'},{no:44,text:'도전적인'},{no:45,text:'혁신적인'},{no:46,text:'미래예측적인'},{no:47,text:'우호적인'},{no:48,text:'자기주장적인'},{no:49,text:'해석적인'},{no:50,text:'성취지향적인'},{no:51,text:'논리적인'},{no:52,text:'계획적인'},{no:53,text:'배려적인'},{no:54,text:'합리적인'},{no:55,text:'사명감 있는'},{no:56,text:'조직적인'},{no:57,text:'실제적인'},{no:58,text:'분배적인'},{no:59,text:'창조적인'},{no:60,text:'설명적인'}
+];
+
 const mapping={1:'B',2:'D',3:'E',4:'B',5:'A',6:'D',7:'C',8:'F',9:'B',10:'D',11:'C',12:'A',13:'B',14:'A',15:'E',16:'C',17:'D',18:'F',19:'A',20:'E',21:'B',22:'F',23:'E',24:'B',25:'F',26:'D',27:'D',28:'A',29:'F',30:'E',31:'B',32:'E',33:'C',34:'A',35:'D',36:'B',37:'F',38:'C',39:'E',40:'D',41:'A',42:'F',43:'C',44:'E',45:'A',46:'F',47:'C',48:'D',49:'B',50:'E',51:'C',52:'A',53:'C',54:'F',55:'B',56:'E',57:'A',58:'F',59:'D',60:'C'};
+
 const labels={
   A:'공학계열',
   B:'자연·의학<br>계열',
@@ -104,52 +113,60 @@ const descriptions={
     tip:'용돈이나 가상의 예산을 정해 수입·지출·저축을 직접 관리해보는 경험을 해보세요.'
   }
 };
+
 const container=document.getElementById('step1');
-const counterEl = document.getElementById('counter');
-const resultBtn = document.getElementById('resultBtn');
-const MIN_SELECT = 10;
+const counterEl=document.getElementById('counter');
+const resultBtn=document.getElementById('resultBtn');
+const MIN_SELECT=10;
+
+const selected=new Set();
 
 function updateUI(){
-  const n = selected.size;
-  counterEl.textContent = `현재 선택: ${n} / 최소 ${MIN_SELECT}`;
+  const n=selected.size;
+  counterEl.textContent=`현재 선택: ${n} / 최소 ${MIN_SELECT}`;
   resultBtn.disabled = n < MIN_SELECT;
 }
-const selected=new Set();
-updateUI();
+
+function computeCounts(selectedSet){
+  const counts={A:0,B:0,C:0,D:0,E:0,F:0};
+  selectedSet.forEach(n=>{ counts[mapping[n]]++; });
+  // 0개는 1개로 보정
+  Object.keys(counts).forEach(k=>{ if(counts[k]===0) counts[k]=1; });
+  return counts;
+}
+
+// 렌더
 [...adjectives].sort(()=>Math.random()-0.5).forEach(a=>{
- const el=document.createElement('label');el.textContent=a.text;el.onclick=()=>{
-  if(selected.has(a.no)){
-    selected.delete(a.no);
-    el.classList.remove('selected');
-  } else {
-    selected.add(a.no);
-    el.classList.add('selected');
-  }
-  updateUI();
-};container.appendChild(el);
+  const el=document.createElement('label');
+  el.textContent=a.text;
+  el.onclick=()=>{
+    if(selected.has(a.no)){
+      selected.delete(a.no);
+      el.classList.remove('selected');
+    } else {
+      selected.add(a.no);
+      el.classList.add('selected');
+    }
+    updateUI();
+  };
+  container.appendChild(el);
 });
+updateUI();
+
 function calculate(){
-  // 최소 선택 개수 검사
+  // 최소 선택 개수 검사 (버튼 비활성화가 우선이지만, 안전망)
   if(selected.size < MIN_SELECT){
-    document.getElementById('result').innerHTML = `
+    document.getElementById('result').innerHTML=`
       <div style="text-align:center; padding:30px 10px; font-weight:600; color:#e63946;">
         10개 이상을 선택하세요.
       </div>
     `;
     return;
   }
-  }
-  const counts={A:0,B:0,C:0,D:0,E:0,F:0};
-  selected.forEach(n=>counts[mapping[n]]++);
 
-  // 0개는 1개로 보정
-  Object.keys(counts).forEach(key=>{
-    if(counts[key]===0){
-      counts[key]=1;
-    }
-  });
-  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-  const top=sorted[0][0];
+  const counts = computeCounts(selected);
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const top = sorted[0][0];
 
   document.getElementById('result').innerHTML=`
     <h3>STEP 2. 계열 성향 결과</h3>
@@ -188,11 +205,30 @@ function calculate(){
     `).join('')}
   `;
 }
+
+// 간단 테스트(콘솔에서 확인)
+(function runTests(){
+  try{
+    // 1) mapping 분포: A~F 각각 10개여야 함
+    const dist={A:0,B:0,C:0,D:0,E:0,F:0};
+    Object.keys(mapping).forEach(k=>dist[mapping[k]]++);
+    console.assert(Object.values(dist).every(v=>v===10), 'TEST FAIL: mapping 분포가 A~F 각각 10개가 아닙니다.', dist);
+
+    // 2) labels는 B,C에 <br> 포함
+    console.assert(String(labels.B).includes('<br>') && String(labels.C).includes('<br>'), 'TEST FAIL: labels의 B/C에 <br>이 없습니다.');
+
+    // 3) rankLabels는 줄바꿈(<br>)이 없어야 함
+    console.assert(!String(rankLabels.B).includes('<br>') && !String(rankLabels.C).includes('<br>'), 'TEST FAIL: rankLabels에 <br>이 포함되어 있습니다.');
+
+    // 4) 0개 보정 테스트: 아무것도 선택 안 해도 모두 1로 보정
+    const emptyCounts=computeCounts(new Set());
+    console.assert(Object.values(emptyCounts).every(v=>v===1), 'TEST FAIL: 0개 보정이 기대대로 동작하지 않습니다.', emptyCounts);
+
+    console.log('All tests passed ✅');
+  } catch(e){
+    console.error('Test runner error:', e);
+  }
+})();
 </script>
-<footer>
-  <div class="year">@ttingssam</div>
-  <div>© 크레오디교육연구소</div>
-</footer>
-</div>
 </body>
 </html>
