@@ -18,7 +18,8 @@ label{display:flex;align-items:center;justify-content:center;background:var(--se
 label:hover{background:var(--accent)}
 label.selected{background:#4dabf7;color:#fff;font-weight:600}
 .btn-center{display:flex;justify-content:center;margin:24px 0}
-button{padding:12px 20px;border:none;border-radius:999px;font-size:16px;background:linear-gradient(135deg,var(--primary),var(--accent));cursor:pointer}
+button{padding:12px 20px;border:none;border-radius:999px;font-size:16px;background:linear-gradient(135deg,var(--primary),var(--accent));cursor:pointer;transition:.2s}
+button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.2)}
 .result{margin-top:24px;padding:20px;border-radius:20px;background:var(--card-bg)}
 .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .alpha-card{background:var(--secondary);border-radius:16px;padding:12px;text-align:center}
@@ -33,8 +34,10 @@ footer{margin:40px 0 0;display:flex;justify-content:space-between;font-size:13px
   <h2>STEP 1. 자신에게 맞는 형용사를 선택하세요</h2>
   <div id="step1" class="grid"></div>
 
+  <div id="counter" style="text-align:center; margin-top:8px; font-size:14px; color:#4b6356;">현재 선택: 0 / 최소 10</div>
+
   <div class="btn-center">
-    <button onclick="calculate()">결과 확인</button>
+    <button id="resultBtn" onclick="calculate()" disabled>결과 확인</button>
   </div>
 
   <div id="result" class="result"></div>
@@ -102,11 +105,40 @@ const descriptions={
   }
 };
 const container=document.getElementById('step1');
+const counterEl = document.getElementById('counter');
+const resultBtn = document.getElementById('resultBtn');
+const MIN_SELECT = 10;
+
+function updateUI(){
+  const n = selected.size;
+  counterEl.textContent = `현재 선택: ${n} / 최소 ${MIN_SELECT}`;
+  resultBtn.disabled = n < MIN_SELECT;
+}
 const selected=new Set();
+updateUI();
 [...adjectives].sort(()=>Math.random()-0.5).forEach(a=>{
- const el=document.createElement('label');el.textContent=a.text;el.onclick=()=>{selected.has(a.no)?(selected.delete(a.no),el.classList.remove('selected')):(selected.add(a.no),el.classList.add('selected'))};container.appendChild(el);
+ const el=document.createElement('label');el.textContent=a.text;el.onclick=()=>{
+  if(selected.has(a.no)){
+    selected.delete(a.no);
+    el.classList.remove('selected');
+  } else {
+    selected.add(a.no);
+    el.classList.add('selected');
+  }
+  updateUI();
+};container.appendChild(el);
 });
 function calculate(){
+  // 최소 선택 개수 검사
+  if(selected.size < MIN_SELECT){
+    document.getElementById('result').innerHTML = `
+      <div style="text-align:center; padding:30px 10px; font-weight:600; color:#e63946;">
+        10개 이상을 선택하세요.
+      </div>
+    `;
+    return;
+  }
+  }
   const counts={A:0,B:0,C:0,D:0,E:0,F:0};
   selected.forEach(n=>counts[mapping[n]]++);
 
